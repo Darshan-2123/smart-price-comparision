@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>User Details</title>
+
+<style>
+
+body{
+background:#050505;
+color:white;
+font-family:Arial;
+margin:0;
+}
+
+header{
+background:#001f3f;
+padding:20px;
+text-align:center;
+}
+
+.form-box{
+width:500px;
+margin:40px auto;
+background:#111;
+padding:30px;
+border-radius:15px;
+border:2px solid #00aaff;
+box-shadow:0 0 15px #00aaff;
+}
+
+h1{
+text-align:center;
+color:#00aaff;
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+border:none;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#00aaff;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#0088cc;
+}
+
+.product{
+text-align:center;
+margin-bottom:20px;
+}
+
+.price{
+color:#00ff66;
+font-size:22px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Enter Delivery Details</h1>
+</header>
+
+<div class="form-box">
+
+<div class="product">
+
+<h2>{{product.name}}</h2>
+
+<p class="price">
+₹{{product.current_price}}
+</p>
+
+</div>
+
+<form
+method="POST"
+action="/otp/{{product.id}}">
+
+<input
+type="text"
+name="name"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+name="email"
+placeholder="Email Address"
+required>
+
+<input
+type="text"
+name="phone"
+placeholder="Phone Number"
+required>
+
+<textarea
+name="address"
+placeholder="Full Address"
+rows="4"
+required></textarea>
+
+<button type="submit">
+Send OTP
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

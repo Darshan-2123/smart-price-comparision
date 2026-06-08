@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>{{product.name}}</title>
+
+<style>
+
+body{
+background:#050505;
+color:white;
+font-family:Arial;
+margin:0;
+}
+
+header{
+background:#001f3f;
+padding:20px;
+text-align:center;
+}
+
+.container{
+width:80%;
+margin:auto;
+margin-top:30px;
+}
+
+.card{
+background:#111;
+padding:30px;
+border-radius:15px;
+border:2px solid #00aaff;
+box-shadow:0 0 15px #00aaff;
+}
+
+h1{
+color:#00aaff;
+}
+
+.old{
+color:red;
+text-decoration:line-through;
+font-size:22px;
+}
+
+.new{
+color:#00ff66;
+font-size:30px;
+font-weight:bold;
+}
+
+.offer{
+color:yellow;
+font-size:20px;
+}
+
+.compare{
+margin-top:20px;
+padding:15px;
+background:#222;
+border-radius:10px;
+}
+
+.buy-btn{
+display:inline-block;
+margin-top:20px;
+padding:15px;
+background:#00aaff;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}
+
+.buy-btn:hover{
+background:#0088cc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Product Details</h1>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h1>{{product.name}}</h1>
+
+<p class="old">
+Previous Price: ₹{{product.previous_price}}
+</p>
+
+<p class="new">
+Current Price: ₹{{product.current_price}}
+</p>
+
+<p class="offer">
+Offer: {{product.offer}}
+</p>
+
+<div class="compare">
+
+<h3>Price Comparison</h3>
+
+<p>
+Amazon: ₹{{product.current_price + 2000}}
+</p>
+
+<p>
+Flipkart: ₹{{product.current_price}}
+✅ Cheapest
+</p>
+
+<p>
+Croma: ₹{{product.current_price + 1000}}
+</p>
+
+<p>
+Reliance Digital: ₹{{product.current_price + 1500}}
+</p>
+
+</div>
+
+<a
+class="buy-btn"
+href="/details/{{product.id}}">
+Buy Now
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

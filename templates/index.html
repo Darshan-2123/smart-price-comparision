@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Price Comparison</title>
+
+    <style>
+
+    body{
+        background:#050505;
+        color:white;
+        font-family:Arial;
+        margin:0;
+    }
+
+    header{
+        background:#001f3f;
+        padding:20px;
+        text-align:center;
+    }
+
+    .logo{
+        color:#00aaff;
+        font-size:35px;
+        font-weight:bold;
+    }
+
+    .search-box{
+        margin-top:15px;
+    }
+
+    .search-box input{
+        width:300px;
+        padding:12px;
+        border:none;
+        border-radius:5px;
+    }
+
+    .search-box button{
+        padding:12px;
+        background:#00aaff;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    .container{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .card{
+        background:#111;
+        width:300px;
+        margin:20px;
+        padding:20px;
+        border-radius:15px;
+        border:2px solid #00aaff;
+        box-shadow:0 0 15px #00aaff;
+        text-align:center;
+    }
+
+    .old-price{
+        color:red;
+        text-decoration:line-through;
+    }
+
+    .new-price{
+        color:#00ff66;
+        font-size:22px;
+        font-weight:bold;
+    }
+
+    .offer{
+        color:yellow;
+    }
+
+    .btn{
+        background:#00aaff;
+        color:white;
+        padding:12px;
+        text-decoration:none;
+        border-radius:5px;
+        display:inline-block;
+        margin-top:10px;
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+SMART PRICE COMPARISON
+</div>
+
+<p>Compare Prices & Find Best Deals</p>
+
+<form method="GET" class="search-box">
+
+<input
+type="text"
+name="search"
+placeholder="Search Product">
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+<br>
+
+<a href="/admin" style="color:white">
+Admin Dashboard
+</a>
+
+</header>
+
+<div class="container">
+
+{% for p in products %}
+
+<div class="card">
+
+<h2>{{p.name}}</h2>
+
+<p class="old-price">
+₹{{p.previous_price}}
+</p>
+
+<p class="new-price">
+₹{{p.current_price}}
+</p>
+
+<p class="offer">
+{{p.offer}}
+</p>
+
+<p>
+Best Website:
+<b>{{p.website}}</b>
+</p>
+
+<a
+class="btn"
+href="/product/{{p.id}}">
+View Details
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
