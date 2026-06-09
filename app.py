@@ -159,9 +159,7 @@ def details(id):
 @app.route("/otp/<int:id>", methods=["POST"])
 def otp(id):
 
-    otp = random.randint(1000, 9999)
-
-    session["otp"] = str(otp)
+    session["otp"] = "1234"
 
     session["name"] = request.form["name"]
     session["email"] = request.form["email"]
@@ -172,6 +170,12 @@ def otp(id):
         (p for p in products if p["id"] == id),
         None
     )
+
+    return render_template(
+        "otp.html",
+        product=product
+    )
+    
 
     return render_template(
         "otp.html",
